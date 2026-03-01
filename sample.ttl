@@ -1,0 +1,1198 @@
+@prefix :  <https://democorpprofile.linked.data.world/d/ddw-catalogs/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix label: <http://purl.org/net/vocab/2004/03/label#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix dwec-database: <https://dwec.data.world/v0/database-types/> .
+@prefix dwec-jdbc: <https://dwec.data.world/v0/jdbc-types/> .
+@prefix dwec:  <https://dwec.data.world/v0/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix database-types:  <https://dwec.data.world/v0/database-types/> .
+@prefix jdbc-types:  <https://dwec.data.world/v0/jdbc-types/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix csvw:   <http://www.w3.org/ns/csvw#>.
+@prefix dcat:   <http://www.w3.org/ns/dcat#>.
+
+
+
+ 
+:UseCase
+   a rdfs:Class ;
+   rdfs:subClassOf dwec:Analysis;
+   rdfs:label "Use Case" ;
+   label:plural "Use Cases" ;
+.
+
+ 
+:Metric
+   a rdfs:Class ;
+   rdfs:subClassOf dwec:BusinessTerm;
+   rdfs:label "Metric" ;
+   label:plural "Metrics" ;
+.
+
+ 
+:Acronym
+   a rdfs:Class ;
+   rdfs:subClassOf dwec:BusinessTerm;
+   rdfs:label "Acronym" ;
+   label:plural "Acronyms" ;
+.
+
+ 
+:SearchIndex
+  a rdfs:Class ;
+   rdfs:subClassOf dwec:DatabaseTable ;
+   rdfs:label "Search Index" ;
+   label:plural "Search Indices" ;
+.
+
+ 
+:SearchField
+  a rdfs:Class ;
+   rdfs:subClassOf dwec:DatabaseColumn ;
+   rdfs:label "Search Field" ;
+   label:plural "Search Fields" ;
+.
+
+
+
+
+ 
+:MetadataSectionInformational
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Informational Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionTechnical
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Technical Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionPeople
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "People Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionSidebar
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Sidebar Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionQuality
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Quality Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionSource
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Source Metadata" ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+
+
+
+ 
+:MetadataSectionLocation
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Location" ;
+  dwec:sectionSortOrder 1 ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:MetadataSectionUsage
+  rdf:type dwec:MetadataSection ;
+  rdfs:label "Usage" ;
+  dwec:sectionSortOrder 2 ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+
+ 
+:ApprovalStatus
+  rdf:type rdfs:Class ;
+  rdfs:label "Approval status" ;
+  rdfs:subClassOf dwec:AssetStatus ;
+  dwec:inMetadataProfile :MetadataProfileDefault ;
+.
+
+ 
+:ApprovalStatusApproved
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Approved" ;
+  dwec:hasDisposition :DispositionPositive ;
+.
+
+:ApprovalStatusCertified
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Certified" ;
+  dwec:hasDisposition :DispositionPositive ;
+.
+
+ 
+:ApprovalStatusDeprecated
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Deprecated" ;
+  dwec:hasDisposition :DispositionNegative ;
+.
+
+ 
+:ApprovalStatusRejected
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Rejected" ;
+  dwec:hasDisposition :DispositionNegative ;
+.
+
+
+ 
+:ApprovalStatusPending
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Pending" ;
+  dwec:hasDisposition :DispositionNeutral ;
+.
+
+:ApprovalStatusUnderReview
+  rdf:type :ApprovalStatus ;
+  rdfs:label "Under Review" ;
+  dwec:hasDisposition :DispositionNeutral ;
+.
+
+ 
+:DispositionNegative
+  rdf:type dwec:Disposition ;
+  rdfs:label "Negative" ;
+.
+:DispositionNeutral
+  rdf:type dwec:Disposition ;
+  rdfs:label "Neutral" ;
+.
+:DispositionPositive
+  rdf:type dwec:Disposition ;
+  rdfs:label "Positive" ;
+.
+
+
+
+ 
+:MetadataPresentation-BusinessTerm-DomainExpert
+  rdf:type dwec:MetadataPresentation ;
+  rdfs:label "Domain Expert" ;
+  dwec:inMetadataSection :MetadataSectionPeople ;
+.
+
+
+ 
+:MetadataPresentation-BusinessTerm-DomainExpert
+  dwec:forType dwec:BusinessTerm ;
+.
+
+ 
+:MetadataPresentation-BusinessTerm-DomainExpert
+  dwec:viaProperty :domain_expert ;
+.
+
+ 
+:MetadataPresentation-Metric-Formula
+  rdf:type dwec:MetadataPresentation ;
+  rdfs:label "Formula" ;
+  dwec:inMetadataSection :MetadataSectionTechnical ;
+  dwec:viaProperty :formula ;
+.
+
+ 
+:MetadataPresentation-Metric-Formula
+  dwec:forType :Metric ;
+.
+
+ 
+:MetadataPresentation-Metric-Formula
+  dwec:presentationSortOrder  2 ;
+  dwec:editHint "Specify a formula for generating this Metric." ;
+  dwec:displayHint "The formula used for generating this Metric."
+.
+
+ 
+:MetadataPresentation-Metric-Formula
+  rdf:type dwec:Multiline ;
+.
+
+
+
+ 
+:MetadataPresentation--Additional-KnownIssues
+  rdf:type dwec:MetadataPresentation ;
+  rdf:type dwec:AdditionalProperty ;
+  rdfs:label "Known Issues" ;
+  dwec:forType dwec:BusinessTerm ;
+  dwec:forType dwec:DwDataset ;
+  dwec:forType dwec:Catalog ;
+  dwec:inMetadataSection :MetadataSectionPeople ;
+  dwec:viaProperty :knownissues ;
+.
+
+ 
+:MetadataPresentation-OwnerEmail
+  rdf:type dwec:MetadataPresentation ;
+  rdfs:label "Owner Email" ;
+  dwec:inMetadataSection :MetadataSectionPeople ;
+  dwec:viaProperty :owner_email ;
+.
+
+ 
+:MetadataPresentation-OwnerEmail
+  dwec:forType :Acronym ;
+  dwec:forType :Metric ;
+  dwec:forType dwec:DatabaseTable ;
+.
+
+ 
+:MetadataPresentation-OwnerEmail
+  dwec:presentationTemplate "Contact [{{$1}}](mailto:{{$1}}) for questions regarding this resource" ;
+.
+
+ 
+:MetadataPresentation-FrequencyUpdated
+  rdf:type dwec:MetadataPresentation ;
+  rdf:type dwec:Mandatory ;
+  dwec:presentationTemplate "This collection is reviewed and updated {{$1}}." ;
+  rdfs:label "Frequency Updated" ;
+  dwec:forType dwec:Catalog ;
+  dwec:inMetadataSection :MetadataSectionInformational ;
+  dwec:viaProperty :frequencyupdated ;
+.
+
+
+
+ 
+:MetadataPresentation-CertifiedOn
+  rdf:type dwec:MetadataPresentation ;
+  rdf:type dwec:Mandatory ;
+  rdfs:label "Certified On" ;
+  dwec:forType dwec:BusinessTerm ;
+  dwec:forType dwec:Dataset ;
+  dwec:forType dwec:Catalog ;
+  dwec:inMetadataSection :MetadataSectionInformational ;
+  dwec:viaProperty :certified_on ;
+.
+
+ 
+:certified_on rdfs:range xsd:date .
+
+
+
+ 
+:MetadataPresentation-InternalUse
+  rdf:type dwec:MetadataPresentation ;
+  rdf:type dwec:Mandatory ;
+  rdfs:label "Internal Use" ;
+  dwec:forType dwec:BusinessTerm ;
+  dwec:inMetadataSection :MetadataSectionUsage ;
+  dwec:viaProperty :internaluse ;
+.
+
+ 
+:MetadataPresentation-Region
+  rdf:type dwec:MetadataPresentation ;
+  rdf:type dwec:Mandatory ;
+  rdfs:label "Region" ;
+  dwec:forType dwec:BusinessTerm ;
+  dwec:inMetadataSection :MetadataSectionLocation ;
+  dwec:viaProperty :region ;
+.
+
+
+ 
+:MetadataPresentation-Sensitivity
+  rdf:type                    dwec:MetadataPresentation ;
+  rdfs:label                  "Sensitivity" ;
+  dwec:forType                dwec:DatabaseTable ;
+  dwec:forType                dwec:DwDataset ;
+  dwec:forType                :UseCase ;
+  dwec:inMetadataSection      :MetadataSectionTechnical ;
+  dwec:presentationSortOrder  1 ;
+  dwec:viaProperty            :sensitivity ;
+.
+
+ 
+:MetadataPresentation-Sensitivity
+  rdf:type dwec:Facetable ;
+.
+
+ 
+:MetadataPresentation-Sensitivity
+  rdf:type dwec:Mandatory ;
+.
+
+ 
+:sensitivity  rdfs:range skos:ConceptScheme.
+:sensitivity  dwec:inConceptScheme :sensitivity_classifications .
+
+ 
+:sensitivity_pii
+  rdf:type  skos:Concept ;
+
+ 
+  skos:inScheme       :sensitivity_classifications ;
+
+ 
+  skos:prefLabel      "PII" ;
+  skos:altLabel       "Personally Identifiable Information" ;
+
+ 
+  dct:identifier  "pii" ;
+.
+
+ 
+:sensitivity_personnel_data
+  rdf:type  skos:Concept ;
+  skos:inScheme       :sensitivity_classifications ;
+  skos:prefLabel      "Personnel Data" ;
+  skos:altLabel       "Personnel Data" ;
+  dct:identifier  "personnel_data" ;
+.
+
+:sensitivity_country_data
+  rdf:type  skos:Concept ;
+  skos:inScheme       :sensitivity_classifications ;
+  skos:prefLabel      "Secure Country Data" ;
+  skos:altLabel       "Secure Country Data" ;
+  dct:identifier  "secure" ;
+.
+
+ 
+:MetadataPresentation-Use
+  rdf:type                    dwec:MetadataPresentation ;
+  rdfs:label                  "Use" ;
+  rdf:type                    dwec:Facetable ;
+  rdf:type                    dwec:Mandatory ;
+  dwec:forType                dwec:Catalog ;
+  dwec:inMetadataSection      :MetadataSectionInformational ;
+  dwec:presentationSortOrder  1 ;
+  dwec:viaProperty            :use ;
+.
+
+ 
+:use  rdfs:range skos:ConceptScheme.
+:use  dwec:inConceptScheme :use_types .
+
+ 
+:use_internal
+  rdf:type  skos:Concept ;
+  skos:inScheme       :use_types ;
+  skos:prefLabel      "Internal" ;
+  skos:altLabel       "Internal" ;
+  dct:identifier      "use-internal" ;
+.
+
+:use_external
+  rdf:type  skos:Concept ;
+  skos:inScheme       :use_types ;
+  skos:prefLabel      "External" ;
+  skos:altLabel       "External" ;
+  dct:identifier      "use-external" ;
+.
+
+ 
+:geography  rdf:type  skos:ConceptScheme .
+
+ 
+:geography_global  rdf:type  skos:Concept ;
+        skos:inScheme       :geography ;
+        skos:prefLabel      "Global" ;
+        skos:altLabel       "Global" ;
+        dct:identifier  "Global" .
+
+ 
+:geography_europe  rdf:type  skos:Concept ;
+        skos:inScheme       :geography ;
+        skos:prefLabel      "Europe" ;
+        skos:altLabel       "Europe" ;
+        dct:identifier  "Europe" ;
+
+ 
+        skos:broader        :geography_global .
+
+ 
+:geography_eema  rdf:type  skos:Concept ;
+        skos:inScheme       :geography ;
+        skos:prefLabel      "Middle East & Africa" ;
+        skos:altLabel       "Middle East & Africa" ;
+        dct:identifier  "Middle East & Africa" ;
+        skos:broader        :geography_global .
+
+
+ 
+:geography_ireland
+  rdf:type            skos:Concept ;
+  skos:inScheme       :geography ;
+  skos:prefLabel      "Ireland" ;
+  skos:altLabel       "Ireland" ;
+  dct:identifier  "Ireland" ;
+  skos:broader        :geography_europe .
+
+ 
+:geography_italy  rdf:type  skos:Concept ;
+  skos:inScheme       :geography ;
+  skos:prefLabel      "Italy" ;
+  skos:altLabel       "Italy" ;
+  dct:identifier  "Italy" ;
+  skos:broader        :geography_europe .
+
+ 
+:geography_kenya  rdf:type  skos:Concept ;
+  skos:inScheme       :geography ;
+  skos:prefLabel      "Kenya" ;
+  skos:altLabel       "Kenya" ;
+  dct:identifier  "Kenya" ;
+  skos:broader        :geography_eema .
+
+ 
+:geography_kuwait  rdf:type  skos:Concept ;
+  skos:inScheme       :geography ;
+  skos:prefLabel      "Kuwait" ;
+  skos:altLabel       "Kuwait" ;
+  dct:identifier  "Kuwait" ;
+  skos:broader        :geography_eema .
+
+
+ 
+:MetadataPresentation-GeographiesAvailable
+  rdf:type                    dwec:MetadataPresentation ;
+  rdf:type                    dwec:Facetable ;
+  rdfs:label                  "Geography" ;
+  dwec:forType                dwec:BusinessTerm ;
+  dwec:forType                dwec:Analysis ;
+  dwec:forType                dwec:DwDataset ;
+  dwec:presentationSortOrder  3 ;
+  dwec:inMetadataSection      :MetadataSectionInformational ;
+  dwec:viaProperty            :geographies_available
+.
+
+ 
+:geographies_available  rdfs:range skos:ConceptScheme .
+:geographies_available  dwec:inConceptScheme :geography .
+
+ 
+:MetadataPresentation-GeographiesAvailable
+  rdf:type                    dwec:Multivalued ;
+.
+
+
+
+
+
+
+ 
+:RelationshipSection
+  rdf:type                dwec:RelationshipSection ;
+  rdfs:label              "Relationship Section" ;
+  dwec:inMetadataProfile  :MetadataProfileDefault ;
+.
+
+ 
+:AcronymToMetric
+  rdf:type                    dwec:RelationshipPresentation ;
+  dwec:inRelationshipSection  :RelationshipSection ;
+.
+
+ 
+:AcronymToMetric
+  dwec:forType                :Acronym ;
+.
+
+ 
+:AcronymToMetric
+  dwec:forTargetType          :Metric ;
+.
+
+
+ 
+:AcronymToMetric
+  dwec:forRelationshipType    dwec:related ;
+.
+
+ 
+:AcronymToMetric
+  dwec:relationshipTerm       [
+    rdf:type      dwec:RelationshipTerm ;
+    rdfs:label    "is referenced by" ;
+    label:plural  "are referenced by" ;
+  ] ;
+  dwec:resourceTerm [
+    rdf:type      dwec:ResourceTerm ;
+    rdfs:label    "Metric" ;
+    label:plural  "Metrics" ;
+  ] ;
+.
+
+ 
+:MetricToAcronym
+  rdf:type                    dwec:RelationshipPresentation ;
+  dwec:inRelationshipSection  :RelationshipSection ;
+  dwec:forType                :Metric ;
+  dwec:forTargetType          :Acronym ;
+
+ 
+  dwec:forRelationshipType    [ dwec:inversePath dwec:related ] ;
+  dwec:relationshipTerm       [
+    rdf:type      dwec:RelationshipTerm ;
+    rdfs:label    "references" ;
+    label:plural  "reference" ;
+  ] ;
+  dwec:resourceTerm [
+      rdf:type      dwec:ResourceTerm ;
+      rdfs:label    "Acronym" ;
+      label:plural  "Acronyms" ;
+  ] ;
+.
+
+ 
+:pointsTo rdf:type owl:ObjectProperty .
+
+
+
+ 
+:TableauDashboard-HaitianAidTracking :pointsTo :Term-Customer .
+
+ 
+:TableauDashboardPointsToBusinessTerm
+  rdf:type                    dwec:RelationshipPresentation ;
+  dwec:inRelationshipSection  :RelationshipSection ;
+  dwec:forType                dwec:TableauDashboard ;
+  dwec:forTargetType          dwec:BusinessTerm ;
+  dwec:forRelationshipType    :pointsTo ;
+  dwec:relationshipTerm       [
+    rdf:type      dwec:RelationshipTerm ;
+    rdfs:label    "is pointed at by" ;
+    label:plural  "are pointed at by" ;
+  ] ;
+  dwec:resourceTerm [
+    rdf:type      dwec:ResourceTerm ;
+    rdfs:label    "Business Term" ;
+    label:plural  "Business Terms" ;
+  ] ;
+.
+
+
+
+
+
+ 
+:Pingboard a dwec:Source ;
+  dct:title "Pingboard" ;
+.
+
+ 
+:PingboardRegistration a dwec:SourceRegistration ;
+
+ 
+    dwec:registersSource :Pingboard ;
+
+ 
+    dwec:hasSourceOfRecordSelector [ a dwec:Selector ;
+
+ 
+      dwec:selectByClass :Metric ;
+      dwec:selectByProperty :owner_email ;
+    ] ;
+
+ 
+    dwec:hasSourceOfRecordSelector [ a dwec:Selector ;
+      dwec:selectByClass :UseCase ;
+    ] ;
+.
+
+ 
+: dwec:hasSourceRegistration :PingboardRegistration .
+
+
+
+ 
+:APIBinding-geographies_available
+  rdf:type dwec:APIBinding ;
+  rdf:type dwec:Multivalued ;
+  dwec:forProperty :geographies_available ;
+  dct:identifier "geographies" ;
+.
+
+
+ 
+:APIBinding-owner_email
+  rdf:type dwec:APIBinding ;
+  dwec:forProperty :owner_email ;
+  dct:identifier "owner_email" ;
+.
+
+
+
+
+
+ 
+:Term-Customer
+  rdf:type      dwec:BusinessTerm ;
+  rdfs:label    "Customer" ;
+  dct:title     "Customer" ;
+  dct:identifier "customer" ;
+
+ 
+  dct:description "A customer is an organization or individual who has purchased service through our company" ;
+
+ 
+  dct:abstract   "A customer is any active or inactive paying consumer of our platform. To be considered a customer, there must be data or users from the customer on the platform." ;
+.
+
+ 
+:Term-Customer :domain_expert "tom@company.com" .
+:Term-Customer :geographies_available :geography_global .
+:Term-Customer :certified_on "2019-06-09"^^xsd:date .
+
+ 
+:Term-CustomerLifetimeValue
+  rdf:type          :Metric ;
+  dct:identifier   "customer-lifetime-value" ;
+  rdfs:label       "customer-lifetime-value" ;
+  dct:title        "Customer Lifetime Value" ;
+  dct:description  "Customer lifetime value is the total worth to a business of a customer over the whole period of their relationship. " ;
+  dct:abstract     "CLV is distinct from the Net Promoter Score (NPS) that measures customer loyalty, and CSAT that measures customer satisfaction because it is tangibly linked to revenue rather than a somewhat intangible promise of loyalty and satisfaction." ;
+.
+
+ 
+:Term-CLV
+  rdf:type :Acronym ;
+  dct:identifier "clv" ;
+  dct:title "CLV" ;
+  dct:description "CLV, or Customer Lifetime Value" ;
+.
+
+ 
+:CatalogRecord-Term-Customer
+  rdf:type        dcat:CatalogRecord ;
+  dct:issued     "2019-06-07T04:01:25.865Z"^^xsd:dateTime ;
+  dct:modified   "2019-06-07T04:18:18.871Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :Term-Customer ;
+.
+
+:CatalogRecord-Term-CustomerLifetimeValue
+  rdf:type        dcat:CatalogRecord ;
+  dct:issued     "2019-06-07T04:01:25.865Z"^^xsd:dateTime ;
+  dct:modified   "2019-06-07T04:18:18.871Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :Term-CustomerLifetimeValue ;
+.
+
+:CatalogRecord-Term-CLV
+  rdf:type        dcat:CatalogRecord ;
+  dct:issued     "2019-06-07T04:01:25.865Z"^^xsd:dateTime ;
+  dct:modified   "2019-06-07T04:18:18.871Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :Term-CLV ;
+.
+
+
+
+ 
+:TableauDashboard-HaitianAidTracking
+  a                  dwec:TableauDashboard ;
+  rdfs:label         "Haitian Aid Tracking" ;
+  dct:identifier     "529115f7-5efb-4b87-afff-ce0b8d685c3c" ;
+  dct:description    "Tableau Dashboard which live tracks current aid sources this quarter." ;
+  dct:title          "Haitian Aid Tracking" ;
+.
+
+ 
+:TableauDashboard-HaitianAidTracking
+  dwec:previewImage  :PreviewImage-HaitianAidTracking ;
+  dwec:source        :ExternalResource-HaitianAidTracking ;
+.
+
+ 
+:PreviewImage-HaitianAidTracking
+  a                 dwec:Image ;
+  dwec:externalUrl  "https://www.filestackapi.com/api/file/f6uK8UtFQpGVqKJP8XAY" ;
+.
+
+ 
+:ExternalResource-HaitianAidTracking
+  a                 dwec:ExternalResource ;
+  dwec:externalUrl  "http://132.145.136.166/#/views/HaitianAidTracking/HaitianAidTracking" ;
+.
+
+ 
+:TableauDashboard-HaitianAidTracking :geographies_available :geography_ireland .
+
+ 
+:CatalogRecord-TableauDashboard-HaitianAidTracking
+  a                  dcat:CatalogRecord ;
+  dct:issued         "2019-06-02T18:49:03Z" ;
+  dct:modified       "2019-06-02T20:02:20Z" ;
+  foaf:primaryTopic  :TableauDashboard-HaitianAidTracking ;
+.
+
+ 
+:UseCase-TestCaseRepository
+  a                  :UseCase ;
+  rdfs:label         "Test Case Repository (TCR)" ;
+  dct:identifier     "529115f7-5efb-4b87-afff-ce0b8d68feer5c3c" ;
+  dct:description    "Also used for Test Case Reviews between QA, Dev and PMs." ;
+  dct:title          "Test Case Repository (TCR)" ;
+.
+
+:CatalogRecord-UseCase-TestCaseRepository
+  a                  dcat:CatalogRecord ;
+  dct:issued         "2019-06-02T18:49:03Z" ;
+  dct:modified       "2019-06-02T20:02:20Z" ;
+  foaf:primaryTopic  :UseCase-TestCaseRepository ;
+.
+
+
+
+
+
+ 
+:Database-NIGHTOWL_DB
+  rdf:type   dwec:Database ;
+  dct:identifier           "NIGHTOWL_DB" ;
+  csvw:table               :DatabaseTable-NIGHTOWL_DB.AID_STATUS ;
+  dwec:databaseConnection  [ a                    dwec:DatabaseConnectionInfo ;
+                              dwec:databaseName    "NIGHTOWL_DB" ;
+                              dwec:databaseSchema  "NIGHTOWL_SCHEMA" ;
+                              dwec:databaseServer  "demo.snowflakecomputing.com" ;
+                              dwec:databasePort    443;
+                              dwec:jdbcUrl         "jdbc:snowflake://demo.snowflakecomputing.com/?role=ACCOUNTADMIN" ;
+                            ] ;
+  dwec:databaseType        dwec-database:snowflake ;
+.
+
+ 
+:DatabaseTable-NIGHTOWL_DB.AID_STATUS
+        a                 dwec:DatabaseTable ;
+        dct:description   "Status of different aid drops and deliveries." ;
+        dct:title         "AID_STATUS (SourceDB)" ;
+        dct:identifier    "AID_STATUS" ;
+        dct:isPartOf      :Database-NIGHTOWL_DB;
+.
+
+ 
+:DatabaseColumn-NIGHTOWL_DB.AID_STATUS.OrderStatusID
+        a                    dwec:DatabaseColumn ;
+        dct:identifier       "Aid.OrderStatusID" ;
+
+ 
+        dct:isPartOf         :DatabaseTable-NIGHTOWL_DB.AID_STATUS ;
+        csvw:name            "Aid.OrderStatusID" ;
+        dwec:columnIndex     "1"^^xsd:int ;
+        dwec:columnSize      "10"^^xsd:int ;
+        dwec:columnTypeName  "NUMBER" ;
+        dwec:jdbcType        dwec-jdbc:BIGINT .
+
+:DatabaseColumn.NIGHTOWL_DB.AID_STATUS.OrderStatus
+        a                    dwec:DatabaseColumn ;
+        dct:identifier       "Aid.OrderStatus" ;
+        dct:isPartOf         :DatabaseTable-NIGHTOWL_DB.AID_STATUS ;
+        csvw:name            "Aid.OrderStatus" ;
+        dwec:columnIndex     "2"^^xsd:int ;
+        dwec:columnSize      "50"^^xsd:int ;
+        dwec:columnTypeName  "VARCHAR" ;
+        dwec:jdbcType        dwec-jdbc:VARCHAR .
+
+ 
+:CatalogRecord-DatabaseColumn.NIGHTOWL_DB.AID_STATUS.OrderStatus 
+  a                  dcat:CatalogRecord ;
+  dct:issued         "2020-02-17T21:47:58.085Z"^^xsd:dateTime ;
+  dct:modified       "2020-02-17T21:47:58.085Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :DatabaseColumn.NIGHTOWL_DB.AID_STATUS.OrderStatus ;
+.
+
+:CatalogRecord-DatabaseColumn-NIGHTOWL_DB.AID_STATUS.OrderStatusID
+  a                  dcat:CatalogRecord ;
+  dct:issued         "2020-02-17T21:47:58.084Z"^^xsd:dateTime ;
+  dct:modified       "2020-02-17T21:47:58.084Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :DatabaseColumn-NIGHTOWL_DB.AID_STATUS.OrderStatusID ;
+.
+
+:CatalogRecord-DatabaseTable-NIGHTOWL_DB.AID_STATUS
+  a                  dcat:CatalogRecord ;
+  dct:issued         "2020-02-17T21:47:55.972Z"^^xsd:dateTime ;
+  dct:modified       "2020-02-17T21:47:55.972Z"^^xsd:dateTime ;
+  foaf:primaryTopic  :DatabaseTable-NIGHTOWL_DB.AID_STATUS ;
+.
+
+
+ 
+:GenericObject a owl:Class ;
+    rdfs:label "Generic Object" ;
+    label:plural "Generic Objects" ;
+.
+
+ 
+:GenericObject-MyGenericObject  rdf:type    :GenericObject ;
+        dct:identifier   "MyGenericObject" ;
+        rdfs:label       "My Generic Object" ;
+        dct:title        "My Generic Object" ;
+        dct:description  "A description of my generic object." ;
+.
+
+ 
+:CatalogRecord-MyGenericObject
+        rdf:type           dcat:CatalogRecord ;
+        dct:issued         "2019-11-11T04:01:25.865Z"^^xsd:dateTime ;
+        dct:modified       "2020-11-11T04:18:18.871Z"^^xsd:dateTime ;
+        foaf:primaryTopic  :GenericObject-MyGenericObject .
+
+ 
+:MoreGenericObject a owl:Class ;
+    rdfs:subClassOf :GenericObject ;
+    rdfs:label "More Generic Object" ;
+    label:plural "More Generic Objects" ;
+.
+
+ 
+:MoreGenericObject-MyMoreGenericObject  rdf:type    :MoreGenericObject ;
+        dct:identifier   "MyMoreGenericObject" ;
+        rdfs:label       "My More Generic Object" ;
+        dct:title        "My More Generic Object" ;
+        dct:description  "A description of my more generic object." ;
+.
+
+ 
+:CatalogRecord-MyMoreGenericObject
+        rdf:type           dcat:CatalogRecord ;
+        dct:issued         "2019-11-11T04:01:25.865Z"^^xsd:dateTime ;
+        dct:modified       "2021-11-11T04:18:18.871Z"^^xsd:dateTime ;
+        foaf:primaryTopic  :MoreGenericObject-MyMoreGenericObject .
+
+ 
+:Dataset-BulkLoaded 
+  a dwec:DwDataset ;
+  dct:identifier "example-bulk-loaded" ;
+.
+
+ 
+:Dataset-BulkLoaded 
+  :knownissues "No known issues" ;
+  :sensitivity :sensitivity_personnel_data ;
+.
+
+
+
+ 
+:BulkLoadedExternalUrl
+  rdf:type          dwec:ExternalResource ;
+  dwec:externalUrl  "https://democorpcompany.servicenow.com/requests/data?id=example-bulk-loaded" ;
+.
+
+ 
+:Dataset-BulkLoaded
+  :externalUrl  :BulkLoadedExternalUrl ;
+.
+
+ 
+:MetadataPresentation-URL
+ rdf:type dwec:MetadataPresentation ;
+
+ 
+ rdfs:label "External URL" ;
+ dwec:forType dwec:DwDataset ;
+ dwec:editHint "Optional: a link to an external dataset. This will direct users to \"Get data\" at the top of the page." ;
+ dwec:inMetadataSection :MetadataSectionSource ;
+ dwec:viaProperty :externalUrl ;
+.
+
+
+
+ 
+:TableauDashboard-HaitianAidTracking dwec:usesDataFrom :DatabaseTable-NIGHTOWL_DB.AID_STATUS .
+
+ 
+:TableauDashboard-HaitianAidTracking dwec:subject :Term-Customer .
+:TableauDashboard-HaitianAidTracking dwec:subject :Term-CustomerLifetimeValue .
+
+ 
+:Term-CLV dwec:related :Term-CustomerLifetimeValue .
+
+
+ 
+:DatabaseTable-NIGHTOWL_DB.AID_STATUS dwec:hasAssetStatus :ApprovalStatusCertified .
+:Term-CustomerLifetimeValue dwec:hasAssetStatus :ApprovalStatusPending .
+:TableauDashboard-HaitianAidTracking dwec:hasAssetStatus :ApprovalStatusApproved .
+
+ 
+:Catalog-Demo
+  a               dwec:Catalog ;
+  dct:identifier  "Demo Catalog" ;
+  dct:title       "Demo Catalog" ;
+  dct:description "A demo showcasing some of the base functionality of data.world's metadata catalog, including tables, dashboards, and business terms" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+
+ 
+  dwec:hasAssetStatus :ApprovalStatusApproved ;
+  :knownissues     "None" ;
+  :frequencyupdated "quarterly" ;
+  :certified_on     "2020-04-17"^^xsd:date ;
+  :use              :use_external ;
+
+  dcat:record
+    :CatalogRecord-Term-CustomerLifetimeValue ,
+    :CatalogRecord-Term-CLV ,
+    :CatalogRecord-Term-Customer ,
+    :CatalogRecord-DatabaseTable-NIGHTOWL_DB.AID_STATUS ,
+    :CatalogRecord-DatabaseColumn-NIGHTOWL_DB.AID_STATUS.OrderStatusID ,
+    :CatalogRecord-DatabaseColumn.NIGHTOWL_DB.AID_STATUS.OrderStatus  ,
+    :CatalogRecord-TableauDashboard-HaitianAidTracking ,
+    :CatalogRecord-MyGenericObject ,
+    :CatalogRecord-MyMoreGenericObject ,
+    :CatalogRecord-UseCase-TestCaseRepository ;
+.
+
+ 
+:Catalog-GlossaryOnly
+  a               dwec:Catalog ;
+  dct:identifier  "Glossary Only Library" ;
+  dct:title       "Glossary Only Library" ;
+  dct:description "An example glossary only library" ;
+  dct:issued      "2020-06-05T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-06-05T21:41:17.675Z"^^xsd:dateTime ;
+  dcat:record 
+    :CatalogRecord-Term-CustomerLifetimeValue ,
+    :CatalogRecord-Term-CLV ,
+    :CatalogRecord-Term-Customer ;
+.
+
+ 
+:Domain
+   a rdfs:Class ;
+   rdfs:subClassOf dwec:Catalog;
+   rdfs:label "Domain" ;
+   label:plural "Domains" ;
+.
+
+ 
+:Subdomain
+   a rdfs:Class ;
+   rdfs:subClassOf :Domain;
+   rdfs:label "Subdomain" ;
+   label:plural "Subdomains" ;
+.
+
+ 
+:Collection-Departments
+  a               dwec:Catalog ;
+  dct:identifier  "Departments" ;
+  dct:title       "Departments" ;
+  dct:description "A demo showcasing hierarchical collections" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Domain-Finance
+  a               :Domain ;
+  dwec:subCatalogOf :Collection-Departments ;
+  dct:identifier  "Finance" ;
+  dct:title       "Finance" ;
+  dct:description "A collection of resources relating to the Finance Domain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Domain-Sales
+  a               :Domain ;
+  dwec:subCatalogOf :Collection-Departments ;
+  dct:identifier  "Sales" ;
+  dct:title       "Sales" ;
+  dct:description "A collection of resources relating to the Sales Domain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Domain-Engineering
+  a               :Domain ;
+  dwec:subCatalogOf :Collection-Departments ;
+  dct:identifier  "Engineering" ;
+  dct:title       "Engineering" ;
+  dct:description "A collection of resources relating to the Engineering Domain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+ 
+:Subdomain-Accounting
+  a               :Subdomain ;
+  dwec:subCatalogOf :Domain-Finance ;
+  dct:identifier  "Accounting" ;
+  dct:title       "Accounting" ;
+  dct:description "A collection of resources relating to the Accounting Subdomain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Subdomain-Billing
+  a               :Subdomain ;
+  dwec:subCatalogOf :Domain-Finance ;
+  dct:identifier  "Billing" ;
+  dct:title       "Billing" ;
+  dct:description "A collection of resources relating to the Billing Subdomain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Subdomain-Prospects
+  a               :Subdomain ;
+  dwec:subCatalogOf :Domain-Sales ;
+  dct:identifier  "Prospects" ;
+  dct:title       "Prospects" ;
+  dct:description "A collection of resources relating to the Prospects Subdomain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Subdomain-Customers
+  a               :Subdomain ;
+  dwec:subCatalogOf :Domain-Sales ;
+  dct:identifier  "Customers" ;
+  dct:title       "Customers" ;
+  dct:description "A collection of resources relating to the Customers Subdomain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+:Subdomain-Infrastructure
+  a               :Subdomain ;
+  dwec:subCatalogOf :Domain-Engineering ;
+  dct:identifier  "Infrastructure" ;
+  dct:title       "Infrastructure" ;
+  dct:description "A collection of resources relating to the Infrastructure Subdomain" ;
+  dct:issued      "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+  dct:modified    "2020-02-17T21:41:17.675Z"^^xsd:dateTime ;
+.
+
+ 
+:
+  rdf:type owl:Ontology ;
+  rdfs:label "Demo Metadata Profile" ;
+  owl:imports dwec: ;
+  owl:imports database-types: ;
+  owl:imports jdbc-types: ;
+.
+
+ 
+:MetadataProfileDefault
+  rdf:type dwec:MetadataProfile ;
+  rdfs:label "Metadata profile default" ;
+  dwec:primaryStatusClass :ApprovalStatus ;
+.
+
+ 
+:MetadataProfileDefault
+  dwec:allowsInstantiationOf
+    [ dwec:forType :UseCase ] ,
+    [ dwec:forType :Acronym ] ,
+    [ dwec:forType :Metric ] ,
+    [ dwec:forType :GenericObject ] ,
+    [ dwec:forType :MoreGenericObject ] ;
+.
+
+
+ 
+[ dwec:metadataProfile :MetadataProfileDefault ] .
+
+
+
+
+
+ 
+:DatabaseTable-NIGHTOWL_DB.AID_SOURCE
+        a                 dwec:DatabaseTable ;
+        dct:description   "Source data of different aid drops and deliveries." ;
+        dct:identifier    "AID_SOURCE" ;
+        dct:isPartOf      :Database-NIGHTOWL_DB;
+.
+
+ 
+:DatabaseColumn-NIGHTOWL_DB.AID_SOURCE.OrderSourceID
+        a                    dwec:DatabaseColumn ;
+        dct:identifier       "Aid.OrderSourceID" ;
+        dct:isPartOf         :DatabaseTable-NIGHTOWL_DB.AID_SOURCE ;
+        csvw:name            "Aid.OrderSourceID" ;
+        dwec:columnIndex     "1"^^xsd:int ;
+        dwec:columnSize      "10"^^xsd:int ;
+        dwec:columnTypeName  "NUMBER" ;
+        dwec:jdbcType        dwec-jdbc:BIGINT .
+
+ 
+:DatabaseTable-NIGHTOWL_DB.AID_STATUS prov:wasDerivedFrom :DatabaseTable-NIGHTOWL_DB.AID_SOURCE .
+
+ 
+:TableauDashboard-HaitianAidTracking prov:wasDerivedFrom :DatabaseTable-NIGHTOWL_DB.AID_STATUS .
+
+
+
+
+
+
+ 
+:Term-CustomerLifetimeValue :formula '''
+  #### Image example
+
+  # ![Tableau](https://p195.p4.n0.cdn.getcloudapp.com/items/P8u9x56X/b6b5bbe2-32bc-49a7-9b57-cb6aab880dd7.jpg?v=abbc16f4b64feb7d3630e81f7cc92e9a)
+
+  #### Embed example (works for any data.world URL or platform that supports OEmbed)
+
+  @(https://data.world/sharon/higher-ed/insights/691d3caa-8d35-4776-b00a-68426c6014a6)
+
+  ### Markdown tables
+
+  | table | example | test |
+  |-------|---------|------|
+  | alpha | beta    | zeta |
+''' .
+
+
+
+
+ 
+:Datatype-ProductOrderId
+  a csvw:Datatype ;
+  dct:identifier  "ProductOrderId" ;
+  dct:title "Product Order ID" ;
+  dct:description "A product order ID is a 16 character identifier that represents a product order" ;
+  csvw:base xsd:string ;
+.
+
+ 
+:DatabaseColumn-NIGHTOWL_DB.AID_SOURCE.OrderSourceID csvw:datatype :Datatype-ProductOrderId .
+:DatabaseColumn-NIGHTOWL_DB.AID_STATUS.OrderStatusID csvw:datatype :Datatype-ProductOrderId .
+
+
+
+ 
+dwec:Mandatory  a   owl:Class ;
+  rdfs:comment    "A DWEC resource representing that a given metadata presentation is mandatory" ;
+  rdfs:isDefinedBy  dwec: ;
+  rdfs:label      "Mandatory" ;
+  .
+
+ 
+:MetadataPresentation-Use
+  rdf:type                    dwec:MetadataPresentation ;
+  rdfs:label                  "Use" ;
+  rdf:type                    dwec:Facetable ;
+  rdf:type                    dwec:Mandatory ;
+  dwec:forType                dwec:Catalog ;
+  dwec:inMetadataSection      :MetadataSectionInformational ;
+  dwec:presentationSortOrder  1 ;
+  dwec:viaProperty            :use ;
+.
